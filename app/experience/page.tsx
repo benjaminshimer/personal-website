@@ -1,66 +1,11 @@
 import type { Metadata } from "next";
-import PageHeader from "@/components/PageHeader";
-import TimelineCard from "@/components/TimelineCard";
+import InteriorPageHeader from "@/components/site/InteriorPageHeader";
+import InteriorPageShell from "@/components/site/InteriorPageShell";
+import Reveal from "@/components/site/Reveal";
+import { experience, site } from "@/lib/site-content";
 
-export const metadata: Metadata = {
-  title: "Experience",
-  description:
-    "Professional experience of Benjamin Shimer spanning OPIR intelligence analysis at Altamira Technologies and scientific & technical intelligence analysis in the United States Air Force.",
-  alternates: { canonical: "/experience" },
-};
-
-const EXPERIENCE = [
-  {
-    organization: "Altamira Technologies",
-    role: "Persistent Infrared Intelligence Analyst",
-    dateRange: "May 2026 – Present",
-    responsibilities: [
-      "OPIR analysis in support of national missile warning and defense missions",
-      "Missile launch characterization from overhead persistent infrared data",
-      "Continuous monitoring of space activity for indications and warning",
-      "Strategic-level threat analysis supporting senior decision-makers",
-      "Database modernization to improve analytic tooling and data integrity",
-      "Production of formal intelligence reporting for national security customers",
-    ],
-  },
-  {
-    organization: "United States Air Force",
-    role: "Scientific & Technical Intelligence Analyst",
-    dateRange: "October 2023 – May 2026",
-    responsibilities: [
-      "Electronic signals intelligence (ELINT) collection and analysis",
-      "Radar analysis supporting foreign weapon systems characterization",
-      "Emitter identification across complex electromagnetic environments",
-      "Signal parameter analysis to support technical intelligence conclusions",
-      "Technical reporting for national and tactical intelligence consumers",
-      "Mentoring of junior analysts on tradecraft and technical methodology",
-    ],
-  },
-];
+export const metadata: Metadata = { title: "Experience | Benjamin H. Shimer", description: "Professional technical intelligence experience spanning OPIR, ELINT, radar analysis, scientific and technical intelligence, missile intelligence, and technical reporting.", alternates: { canonical: "/experience" } };
 
 export default function ExperiencePage() {
-  return (
-    <>
-      <PageHeader
-        eyebrow="Career History"
-        title="Experience"
-      />
-
-      <section className="mx-auto max-w-3xl px-6 pb-24 pt-8 sm:pb-32">
-        <div className="flex flex-col gap-10">
-          {EXPERIENCE.map((role, index) => (
-            <TimelineCard
-              key={role.organization}
-              organization={role.organization}
-              role={role.role}
-              dateRange={role.dateRange}
-              responsibilities={role.responsibilities}
-              index={index}
-              isLast={index === EXPERIENCE.length - 1}
-            />
-          ))}
-        </div>
-      </section>
-    </>
-  );
+  return <InteriorPageShell><InteriorPageHeader eyebrow="EXPERIENCE" title="Professional Experience" description="Technical intelligence experience across OPIR, ELINT, radar analysis, scientific and technical intelligence, and mission-focused analytic reporting." /><section className="px-6 pb-28 md:px-[60px] md:pl-[120px] md:pb-36"><div className="w-full max-w-[1320px] space-y-8">{experience.map((item, index) => <Reveal key={`${item.company}-${item.role}`} delay={index * 90}><article className="relative overflow-hidden rounded-[26px] border border-white/10 bg-white/[0.04] p-5 backdrop-blur-xl md:p-8"><div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,255,255,0.055),transparent_42%)]" /><div className="relative z-[1] grid gap-8 lg:grid-cols-[220px_1fr] lg:gap-12"><aside><div className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/[0.34]">{String(index + 1).padStart(2, "0")}</div><div className="mt-5 font-mono text-[11px] leading-relaxed text-white/[0.52]">{item.dates}</div><div className="mt-2 text-[12px] leading-relaxed text-white/[0.30]">{item.location}</div></aside><div><div className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/[0.34]">{item.company}</div><h2 className="mt-2 max-w-[760px] text-[clamp(24px,3vw,36px)] font-bold leading-[1.1] tracking-[-0.025em] text-white/[0.94]">{item.role}</h2><p className="mt-5 max-w-[780px] text-[14px] leading-[1.8] text-white/[0.52]">{item.summary}</p><div className="mt-7 border-t border-white/10 pt-6"><div className="mb-4 font-mono text-[10px] tracking-[0.14em] text-white/[0.30]">SELECTED RESPONSIBILITIES</div><ul className="space-y-3">{item.details.map((detail) => <li key={detail} className="grid grid-cols-[12px_1fr] gap-3 text-[13px] leading-[1.75] text-white/[0.50]"><span className="font-mono text-white/[0.28]" aria-hidden="true">+</span><span>{detail}</span></li>)}</ul></div><div className="mt-7 flex flex-wrap gap-2">{item.tags.map((tag) => <span key={tag} className="rounded-full border border-white/10 bg-black/20 px-3 py-[6px] font-mono text-[10px] tracking-[0.04em] text-white/[0.45]">{tag}</span>)}</div></div></div></article></Reveal>)}<Reveal delay={140}><div className="mt-4 grid gap-4 md:grid-cols-3"><div className="rounded-[20px] border border-white/10 bg-white/[0.035] p-5"><div className="font-mono text-[10px] tracking-[0.14em] text-white/[0.30]">PRIMARY DISCIPLINES</div><p className="mt-3 text-[13px] leading-[1.7] text-white/[0.52]">OPIR · ELINT · SIGINT · Scientific &amp; Technical Intelligence</p></div><div className="rounded-[20px] border border-white/10 bg-white/[0.035] p-5"><div className="font-mono text-[10px] tracking-[0.14em] text-white/[0.30]">TECHNICAL FOCUS</div><p className="mt-3 text-[13px] leading-[1.7] text-white/[0.52]">Radar · RF · Signals · Missile &amp; Space Intelligence</p></div><div className="rounded-[20px] border border-white/10 bg-white/[0.035] p-5"><div className="font-mono text-[10px] tracking-[0.14em] text-white/[0.30]">LOCATION</div><p className="mt-3 text-[13px] leading-[1.7] text-white/[0.52]">{site.location}</p></div></div></Reveal></div></section></InteriorPageShell>;
 }

@@ -7,12 +7,8 @@ import { LinkedInIcon, MenuIcon, CloseIcon } from "@/components/icons";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
-  { href: "/experience", label: "Experience" },
-  { href: "/skills", label: "Skills" },
-  { href: "/education", label: "Education" },
-  { href: "/projects", label: "Projects" },
-  { href: "/writing", label: "Writing" },
-  { href: "/reading", label: "Reading" },
+  { href: "/#profile-heading", label: "About" },
+  { href: "/#showcase", label: "Portfolio" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -28,44 +24,40 @@ export default function Navbar() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/[0.06] bg-navy-950/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
+    <header className="fixed left-1/2 top-5 z-50 w-[calc(100%-2rem)] max-w-[1320px] -translate-x-1/2">
+      <div className="flex min-h-14 items-center justify-between rounded-full border border-white/10 bg-[#0d0d0d]/85 px-4 py-2 backdrop-blur-xl sm:px-7">
         <Link
           href="/"
-          className="font-display text-[15px] font-semibold tracking-tight text-fog-100 transition-colors hover:text-signal-400"
+          className="font-mono text-[12px] tracking-[0.1em] text-white/60 transition-colors hover:text-white"
         >
-          Benjamin Shimer
+          benjaminshimer.com
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
           {NAV_LINKS.map((link) => {
-            const isActive = pathname === link.href;
+            const isActive = link.href === "/" ? pathname === "/" : pathname === link.href;
             return (
               <Link
                 key={link.href}
                 href={link.href}
                 aria-current={isActive ? "page" : undefined}
-                className={`rounded-md px-3.5 py-2 text-sm font-medium transition-colors ${
-                  isActive
-                    ? "text-fog-100"
-                    : "text-fog-400 hover:text-fog-100"
+                className={`relative rounded-full px-3 py-2 font-mono text-[12px] tracking-[0.08em] transition-colors ${
+                  isActive ? "text-white after:absolute after:bottom-0 after:left-3 after:right-3 after:h-px after:bg-white" : "text-white/50 hover:text-white"
                 }`}
               >
                 {link.label}
               </Link>
             );
           })}
-          <div className="ml-2 flex items-center gap-1 border-l border-white/10 pl-3">
-            <Link
-              href="https://www.linkedin.com/in/benjaminshimer/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Benjamin Shimer on LinkedIn"
-              className="rounded-md p-2 text-fog-400 transition-colors hover:text-signal-400"
-            >
-              <LinkedInIcon className="h-[18px] w-[18px]" />
-            </Link>
-          </div>
+          <Link
+            href="https://www.linkedin.com/in/benjaminshimer/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Benjamin H. Shimer on LinkedIn"
+            className="ml-2 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/60 transition-colors hover:border-white/30 hover:text-white"
+          >
+            <LinkedInIcon className="h-[16px] w-[16px]" />
+          </Link>
         </nav>
 
         <button
@@ -74,27 +66,27 @@ export default function Navbar() {
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? "Close menu" : "Open menu"}
-          className="rounded-md p-2 text-fog-100 md:hidden"
+          className="rounded-full border border-white/10 bg-white/5 p-2 text-white lg:hidden"
         >
-          {open ? <CloseIcon className="h-6 w-6" /> : <MenuIcon className="h-6 w-6" />}
+          {open ? <CloseIcon className="h-5 w-5" /> : <MenuIcon className="h-5 w-5" />}
         </button>
       </div>
 
       <div
         id="mobile-menu"
-        className={`grid overflow-hidden border-b border-white/[0.06] bg-navy-950 transition-[grid-template-rows] duration-300 ease-out md:hidden ${
+        className={`mt-2 grid overflow-hidden rounded-3xl border border-white/10 bg-[#0d0d0d]/95 transition-[grid-template-rows] duration-300 ease-out lg:hidden ${
           open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
         }`}
       >
         <nav aria-label="Mobile" className="min-h-0 overflow-hidden">
-          <ul className="flex flex-col px-6 py-2">
+            <ul className="flex flex-col px-5 py-2">
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className={`block border-b border-white/[0.05] py-3.5 text-base font-medium ${
-                    pathname === link.href ? "text-fog-100" : "text-fog-400"
+                    className={`block border-b border-white/10 py-3.5 font-mono text-sm ${
+                    pathname === link.href ? "text-white" : "text-white/55"
                   }`}
                 >
                   {link.label}
@@ -102,15 +94,15 @@ export default function Navbar() {
               </li>
             ))}
           </ul>
-          <div className="flex items-center gap-4 px-6 pb-6 pt-2">
+          <div className="flex items-center gap-4 px-5 pb-5 pt-2">
             <Link
               href="https://www.linkedin.com/in/benjaminshimer/"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Benjamin Shimer on LinkedIn"
-              className="rounded-md p-2 text-fog-400"
+              aria-label="Benjamin H. Shimer on LinkedIn"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white/70 text-slate-700"
             >
-              <LinkedInIcon className="h-5 w-5" />
+              <LinkedInIcon className="h-4 w-4" />
             </Link>
           </div>
         </nav>

@@ -1,120 +1,19 @@
 import type { Metadata } from "next";
-import PageHeader from "@/components/PageHeader";
-import StatusReadout from "@/components/StatusReadout";
+import Image from "next/image";
+import InteriorPageHeader from "@/components/site/InteriorPageHeader";
+import InteriorPageShell from "@/components/site/InteriorPageShell";
+import Reveal from "@/components/site/Reveal";
+import { education, languages, training } from "@/lib/site-content";
 
-export const metadata: Metadata = {
-  title: "Education",
-  description:
-    "Education and certifications for Benjamin Shimer, including a B.S. in Electrical Engineering Technology from Old Dominion University and Air Force signals intelligence certifications.",
-  alternates: { canonical: "/education" },
-};
+export const metadata: Metadata = { title: "Education | Benjamin H. Shimer", description: "Electrical engineering technology education, intelligence studies, technical ELINT and radar training, SIGINT coursework, and language proficiency.", alternates: { canonical: "/education" } };
 
-const SCHOOLS = [
-  {
-    institution: "Old Dominion University",
-    program: "B.S., Electrical Engineering Technology",
-    timeframe: "Expected May 2028",
-  },
-  {
-    institution: "Community College of the Air Force",
-    program: "Intelligence Studies & Technology (coursework pursued; not completed)",
-    timeframe: "2023 – 2025",
-  },
-];
-
-const CERTIFICATIONS = [
-  {
-    name: "SIGE-3813 — Electronic Attack",
-    issuingOrganization: "National Cryptologic University (NSA/CSS)",
-    date: "February 2026",
-  },
-  {
-    name: "SIGE-3812 — Scheduled Waveforms & Missile Guidance",
-    issuingOrganization: "National Cryptologic University (NSA/CSS)",
-    date: "February 2026",
-  },
-  {
-    name: "SIGE-3811 — Doppler Radar & Corridor Analysis",
-    issuingOrganization: "National Cryptologic University (NSA/CSS)",
-    date: "February 2026",
-  },
-  {
-    name: "SIGE-3801 — Intermediate Technical ELINT Analysis",
-    issuingOrganization: "National Cryptologic University (NSA/CSS)",
-    date: "December 2025",
-  },
-  {
-    name: "SIGE-2810 — Introduction to Radar Theory",
-    issuingOrganization: "National Cryptologic University (NSA/CSS)",
-    date: "October 2024",
-  },
-  {
-    name: "MATH-1030 — Mathematics for SIGINT",
-    issuingOrganization: "National Cryptologic University (NSA/CSS)",
-    date: "September 2024",
-  },
-  {
-    name: "Apprentice Electronic Signals Intelligence Analysis Course",
-    issuingOrganization: "Department of the Air Force",
-    date: "May 2024",
-  },
-];
+function TrainingRow({ title, provider, date }: { title: string; provider: string; date: string }) {
+  return <div className="grid gap-3 border-b border-white/10 py-4 last:border-b-0 md:grid-cols-[1fr_110px] md:items-start"><div><div className="text-[13px] font-medium leading-[1.55] text-white/[0.74]">{title}</div><div className="mt-1 text-[11px] text-white/[0.32]">{provider}</div></div><div className="font-mono text-[10px] text-white/[0.36] md:text-right">{date}</div></div>;
+}
 
 export default function EducationPage() {
-  return (
-    <>
-      <PageHeader
-        eyebrow="Academic Background"
-        title="Education"
-        description="Formal education and technical certifications providing the foundation for my intelligence and engineering work."
-      />
-
-      <section className="mx-auto max-w-3xl px-6 pb-16 pt-8">
-        <div className="grid gap-5 sm:grid-cols-2">
-          {SCHOOLS.map((school) => (
-            <div
-              key={school.institution}
-              className="rounded-xl border border-white/[0.07] bg-navy-900/60 p-6 transition-colors duration-300 hover:border-signal-500/30"
-            >
-              <h3 className="font-display text-lg font-semibold text-fog-100">
-                {school.institution}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-fog-300">{school.program}</p>
-              {school.timeframe ? (
-                <p className="mt-3 font-mono text-xs uppercase tracking-[0.18em] text-signal-400">
-                  {school.timeframe}
-                </p>
-              ) : null}
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-3xl px-6 pb-24 sm:pb-32" aria-labelledby="certifications-heading">
-        <StatusReadout label="Certifications" />
-        <h2 id="certifications-heading" className="sr-only">
-          Certifications
-        </h2>
-        <ul className="mt-6 grid gap-3">
-          {CERTIFICATIONS.map((cert) => (
-            <li
-              key={cert.name}
-              className="rounded-lg border border-white/[0.07] bg-navy-900/50 p-4 text-sm text-fog-200"
-            >
-              <div className="flex items-start gap-3">
-                <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400" />
-                <div className="min-w-0">
-                  <p className="font-medium text-fog-100">{cert.name}</p>
-                  <p className="mt-1 text-fog-400">{cert.issuingOrganization}</p>
-                  <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.18em] text-signal-400">
-                    {cert.date}
-                  </p>
-                </div>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
-    </>
-  );
+  const advanced = training.filter((item) => item.title.startsWith("SIGE-"));
+  const foundational = training.filter((item) => item.title.startsWith("MATH-"));
+  const airForce = training.filter((item) => item.provider === "Department of the Air Force");
+  return <InteriorPageShell><InteriorPageHeader eyebrow="EDUCATION" title="Education & Technical Training" description="Formal engineering and intelligence education complemented by focused radar, ELINT, SIGINT, and electronic warfare coursework." /><section className="px-6 pb-28 md:px-[60px] md:pl-[120px] md:pb-36"><div className="w-full max-w-[1320px]"><Reveal><div className="mb-5 font-mono text-[10px] tracking-[0.16em] text-white/[0.30]">FORMAL EDUCATION</div></Reveal><div className="grid gap-5 lg:grid-cols-2">{education.map((item, index) => <Reveal key={item.school} delay={index * 90}><article className="relative min-h-[230px] overflow-hidden rounded-[26px] border border-white/10 bg-white/[0.04] p-6 backdrop-blur-xl md:p-7"><div className="absolute right-5 top-5 font-mono text-[10px] tracking-[0.10em] text-white/[0.22]">0{index + 1}</div><div className="flex h-full flex-col justify-between"><div><div className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/[0.32]">{index === 0 ? "ENGINEERING" : "INTELLIGENCE STUDIES"}</div><h2 className="mt-4 max-w-[500px] text-[24px] font-bold leading-[1.12] tracking-[-0.025em] text-white/[0.92] md:text-[28px]">{item.school}</h2><p className="mt-3 max-w-[500px] text-[14px] leading-[1.65] text-white/[0.52]">{item.program}</p></div><div className="mt-8 border-t border-white/10 pt-4 font-mono text-[11px] text-white/[0.40]">{item.dates}</div></div></article></Reveal>)}</div><div className="mt-16"><Reveal><div className="mb-5 flex items-end justify-between gap-6"><div><div className="font-mono text-[10px] tracking-[0.16em] text-white/[0.30]">PROFESSIONAL DEVELOPMENT</div><h2 className="mt-2 text-[28px] font-bold tracking-[-0.025em] text-white/[0.92] md:text-[34px]">Technical Training</h2></div><div className="hidden font-mono text-[10px] text-white/[0.24] sm:block">{training.length} COURSES</div></div></Reveal><div className="grid gap-5 lg:grid-cols-2"><Reveal direction="left"><div className="h-full rounded-[24px] border border-white/10 bg-white/[0.04] p-5 md:p-6"><div className="font-mono text-[10px] tracking-[0.14em] text-white/[0.32]">ADVANCED TECHNICAL ELINT / RADAR</div><div className="mt-3">{advanced.map((item) => <TrainingRow key={item.title} {...item} />)}</div></div></Reveal><div className="space-y-5"><Reveal direction="right"><div className="rounded-[24px] border border-white/10 bg-white/[0.04] p-5 md:p-6"><div className="font-mono text-[10px] tracking-[0.14em] text-white/[0.32]">FOUNDATIONAL SIGINT</div><div className="mt-3">{foundational.map((item) => <TrainingRow key={item.title} {...item} />)}</div></div></Reveal><Reveal direction="right" delay={80}><div className="rounded-[24px] border border-white/10 bg-white/[0.04] p-5 md:p-6"><div className="font-mono text-[10px] tracking-[0.14em] text-white/[0.32]">DEPARTMENT OF THE AIR FORCE</div><div className="mt-3">{airForce.map((item) => <TrainingRow key={item.title} {...item} />)}</div></div></Reveal></div></div></div><div className="mt-16"><Reveal><div className="mb-5 font-mono text-[10px] tracking-[0.16em] text-white/[0.30]">LANGUAGES</div></Reveal><div className="grid gap-5 md:grid-cols-3">{languages.map((language, index) => <Reveal key={language.language} delay={index * 70}><div className="flex min-h-[145px] items-center gap-5 rounded-[24px] border border-white/10 bg-white/[0.04] p-5 transition duration-300 hover:-translate-y-1 hover:bg-white/[0.06]"><div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/10 bg-black/20"><Image src={language.flag} width={30} height={20} alt={language.flagAlt} className="h-[20px] w-[30px] object-cover" /></div><div><h3 className="text-[16px] font-semibold text-white/[0.88]">{language.language}</h3><p className="mt-2 text-[12px] leading-[1.6] text-white/[0.42]">{language.proficiency}</p></div></div></Reveal>)}</div></div></div></section></InteriorPageShell>;
 }

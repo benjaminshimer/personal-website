@@ -1,4 +1,4 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+# Ignore generated and local files.
 
 # dependencies
 /node_modules
@@ -9,13 +9,14 @@
 !.yarn/plugins
 !.yarn/releases
 !.yarn/versions
-
+# Ignore generated and local files.
 # testing
 /coverage
 
 # next.js
 /.next/
 /out/
+/reference/
 
 # production
 /build

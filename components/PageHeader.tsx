@@ -8,13 +8,13 @@ type PageHeaderProps = {
 
 export default function PageHeader({ eyebrow, title, description }: PageHeaderProps) {
   return (
-    <div className="mx-auto max-w-3xl px-6 pb-4 pt-16 text-center sm:pt-20">
+    <div className="page-shell pb-4 pt-32 text-center sm:pt-36">
       <StatusReadout label={eyebrow} className="justify-center" />
-      <h1 className="mt-5 text-balance font-display text-4xl font-semibold tracking-tight text-fog-100 sm:text-5xl">
+      <h1 className="mt-5 text-balance font-display text-4xl font-bold tracking-[-0.04em] text-white sm:text-5xl">
         {title}
       </h1>
       {description ? (
-        <p className="mx-auto mt-4 max-w-xl text-balance text-base leading-relaxed text-fog-400">
+        <p className="mx-auto mt-4 max-w-xl text-balance text-base leading-relaxed text-white/55">
           {description}
         </p>
       ) : null}

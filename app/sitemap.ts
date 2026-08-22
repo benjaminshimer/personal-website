@@ -1,14 +1,8 @@
 import type { MetadataRoute } from "next";
 
-const siteUrl = "https://www.benjaminshimer.com";
+const baseUrl = "https://www.benjaminshimer.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = ["", "/experience", "/education", "/skills", "/projects", "/writing", "/reading", "/contact"];
-
-  return routes.map((route) => ({
-    url: `${siteUrl}${route}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly",
-    priority: route === "" ? 1 : 0.7,
-  }));
+  const routes = ["", "/experience", "/skills", "/education", "/projects", "/projects/radar-equation-calculator", "/projects/rf-signal-visualizer", "/contact"];
+  return routes.map((route) => ({ url: `${baseUrl}${route}`, changeFrequency: route === "" ? "monthly" : "yearly", priority: route === "" ? 1 : route === "/projects" ? 0.8 : 0.7 }));
 }

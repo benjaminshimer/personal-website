@@ -1,26 +1,16 @@
 import type { Metadata } from "next";
-import PageHeader from "@/components/PageHeader";
+import Link from "next/link";
+import InteriorPageHeader from "@/components/site/InteriorPageHeader";
+import InteriorPageShell from "@/components/site/InteriorPageShell";
+import Reveal from "@/components/site/Reveal";
+import { projects } from "@/lib/site-content";
 
-export const metadata: Metadata = {
-  title: "Projects",
-  description: "Technical projects will be added here as they are completed.",
-  alternates: { canonical: "/projects" },
-};
+export const metadata: Metadata = { title: "Projects | Benjamin H. Shimer", description: "Interactive radar and RF engineering projects exploring radar-equation relationships and synthetic signal behavior.", alternates: { canonical: "/projects" } };
+
+function Preview({ type }: { type: "radar" | "rf" }) {
+  return <div className="instrument-grid relative h-[250px] overflow-hidden rounded-[20px] border border-white/10 bg-black/25"><div className="absolute left-5 top-5 font-mono text-[9px] tracking-[0.14em] text-white/[0.30]">{type === "radar" ? "RECEIVED POWER / RANGE" : "SYNTHETIC PULSE TRAIN"}</div><svg viewBox="0 0 700 250" className="absolute inset-0 h-full w-full" aria-hidden="true">{type === "radar" ? <><path d="M35 58 C105 66 150 85 205 103 S320 144 390 163 S525 198 665 215" fill="none" stroke="rgba(255,255,255,.10)" strokeWidth="10" /><path d="M35 58 C105 66 150 85 205 103 S320 144 390 163 S525 198 665 215" fill="none" stroke="rgba(255,255,255,.84)" strokeWidth="2" /></> : <path d="M30 185 L82 185 L82 72 L132 72 L132 185 L205 185 L205 72 L255 72 L255 185 L328 185 L328 72 L378 72 L378 185 L451 185 L451 72 L501 72 L501 185 L574 185 L574 72 L624 72 L624 185 L670 185" fill="none" stroke="rgba(255,255,255,.84)" strokeWidth="2" strokeLinejoin="round" />}</svg><div className="absolute bottom-5 left-5 right-5 flex justify-between font-mono text-[9px] text-white/[0.25]"><span>{type === "radar" ? "RANGE" : "TIME"}</span><span>{type === "radar" ? "POWER" : "AMPLITUDE"}</span></div></div>;
+}
 
 export default function ProjectsPage() {
-  return (
-    <>
-      <PageHeader
-        eyebrow="Selected Work"
-        title="Projects"
-        description="Technical projects will be added here as they are completed."
-      />
-
-      <section className="mx-auto max-w-3xl px-6 pb-24 pt-8 sm:pb-32">
-        <div className="rounded-2xl border border-white/[0.07] bg-navy-900/60 p-8 text-center text-fog-300">
-          <p className="text-base text-fog-200">Technical projects will be added here as they are completed.</p>
-        </div>
-      </section>
-    </>
-  );
+  return <InteriorPageShell><InteriorPageHeader eyebrow="PROJECTS" title="Technical Projects" description="Interactive engineering demonstrations built to explore radar, RF, signal, and quantitative relationships through clean technical interfaces." /><section className="px-6 pb-28 md:px-[60px] md:pl-[120px] md:pb-36"><div className="w-full max-w-[1320px]"><div className="grid gap-6 lg:grid-cols-2">{projects.map((project, index) => <Reveal key={project.title} delay={index * 100}><Link href={project.slug} className="group block h-full rounded-[28px] border border-white/10 bg-white/[0.04] p-5 backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:bg-white/[0.065] md:p-6"><Preview type={index === 0 ? "radar" : "rf"} /><div className="pt-6"><div className="font-mono text-[10px] tracking-[0.16em] text-white/[0.30]">{project.eyebrow}</div><div className="mt-3 flex items-start justify-between gap-5"><h2 className="max-w-[480px] text-[26px] font-bold leading-[1.12] tracking-[-0.025em] text-white/[0.92] md:text-[30px]">{project.title}</h2><span className="text-lg text-white/[0.30] transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1">↗</span></div><p className="mt-4 max-w-[560px] text-[13px] leading-[1.8] text-white/[0.46]">{project.description}</p><div className="mt-6 flex flex-wrap gap-2">{project.tags.map((tag) => <span key={tag} className="rounded-full border border-white/10 bg-black/20 px-3 py-[6px] font-mono text-[10px] text-white/[0.42]">{tag}</span>)}</div></div></Link></Reveal>)}</div><Reveal delay={120}><div className="mt-12 rounded-[24px] border border-white/10 bg-white/[0.035] p-5 md:p-6"><div className="grid gap-5 md:grid-cols-[170px_1fr]"><div className="font-mono text-[10px] tracking-[0.14em] text-white/[0.30]">DESIGN INTENT</div><p className="max-w-3xl text-[13px] leading-[1.8] text-white/[0.46]">These tools use generic educational values and synthetic scenarios to explore engineering relationships. They do not reproduce classified, operational, or weapon-specific data.</p></div></div></Reveal></div></section></InteriorPageShell>;
 }

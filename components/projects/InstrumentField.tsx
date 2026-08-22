@@ -1,0 +1,7 @@
+"use client";
+
+type InstrumentFieldProps = { label: string; value: number; unit: string; min: number; max: number; step: number; onChange: (value: number) => void; description?: string };
+
+export default function InstrumentField({ label, value, unit, min, max, step, onChange, description }: InstrumentFieldProps) {
+  return <label className="block rounded-[18px] border border-white/10 bg-black/20 p-4"><div className="flex items-start justify-between gap-4"><div><div className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/[0.34]">{label}</div>{description ? <div className="mt-1 text-[10px] leading-relaxed text-white/[0.24]">{description}</div> : null}</div><div className="shrink-0 font-mono text-[10px] text-white/[0.30]">{unit}</div></div><div className="mt-4 grid grid-cols-[1fr_94px] items-center gap-4"><input type="range" min={min} max={max} step={step} value={value} onChange={(event) => onChange(Number(event.target.value))} className="instrument-range" aria-label={label} /><input type="number" min={min} max={max} step={step} value={value} onChange={(event) => { const next = Number(event.target.value); if (Number.isFinite(next)) onChange(next); }} className="w-full rounded-xl border border-white/15 bg-black/30 px-3 py-2 text-right font-mono text-[12px] text-white/[0.82] outline-none transition focus:border-white/45 focus:ring-1 focus:ring-white/20" /></div></label>;
+}
