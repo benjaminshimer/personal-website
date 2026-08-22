@@ -2,7 +2,6 @@
 
 import { useActionState, useState } from "react";
 import Button from "@/components/Button";
-import { LinkedInIcon } from "@/components/icons";
 import { submitContact, type ContactActionState } from "@/app/contact/actions";
 
 const initialState: ContactActionState = {
@@ -76,21 +75,14 @@ export default function ContactForm() {
         <input name="website" type="text" tabIndex={-1} autoComplete="off" className="hidden" />
 
         {state.message ? (
-          <p className={`text-sm ${state.success ? "text-emerald-300" : "text-red-300"}`}>{state.message}</p>
+          <p aria-live="polite" className={`text-sm ${state.success ? "text-emerald-300" : "text-red-300"}`}>
+            {state.success ? "Message sent successfully." : state.message}
+          </p>
         ) : null}
 
         <div className="flex flex-col gap-3 border-t border-white/[0.07] pt-6 sm:flex-row sm:items-center sm:justify-between">
           <Button type="submit" disabled={isSubmitting} className="sm:flex-1">
             {isSubmitting ? "Sending..." : "Send Message"}
-          </Button>
-          <Button
-            href="https://www.linkedin.com/in/benjaminshimer/"
-            variant="secondary"
-            external
-            icon={<LinkedInIcon className="h-4 w-4" />}
-            className="sm:flex-1"
-          >
-            LinkedIn
           </Button>
         </div>
       </form>

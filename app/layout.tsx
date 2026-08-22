@@ -94,7 +94,6 @@ const personJsonLd = {
   name: "Benjamin Shimer",
   jobTitle: "Technical Intelligence Analyst",
   url: siteUrl,
-  email: "mailto:benjaminhshimer@gmail.com",
   sameAs: ["https://www.linkedin.com/in/benjaminshimer/"],
   address: {
     "@type": "PostalAddress",
