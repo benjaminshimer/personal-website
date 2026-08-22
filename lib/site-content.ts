@@ -28,7 +28,7 @@ export const hero = {
 
 export const about = {
   paragraph:
-    "Technical Intelligence Analyst supporting national security missions through scientific and technical intelligence, electronic signals intelligence, OPIR, radar analysis, and multi-source analysis.",
+    "I’m an Air Force vet turned engineer with a background in intelligence. In my current role, I focus on technical missile analysis and characterization. In my down time, I am very interested in studying foreign languages and cultures. When I’m not diving into math and science, I balance things out by getting outdoors on my bike or playing guitar.",
   quote: "Translating complex problems into decisions that matter.",
 } as const;
 
@@ -79,12 +79,12 @@ export const education = [
 ] as const;
 
 export const training = [
-  { provider: "National Cryptologic University", title: "SIGE-3813 Electronic Attack", date: "Feb. 2026" },
-  { provider: "National Cryptologic University", title: "SIGE-3812 Scheduled Waveforms & Missile Guidance", date: "Feb. 2026" },
-  { provider: "National Cryptologic University", title: "SIGE-3811 Doppler Radar & Corridor Analysis", date: "Feb. 2026" },
-  { provider: "National Cryptologic University", title: "SIGE-3810 Intermediate Technical ELINT Analysis", date: "Dec. 2025" },
-  { provider: "National Cryptologic University", title: "SIGE-2810 Introduction to Radar Theory", date: "Oct. 2024" },
-  { provider: "National Cryptologic University", title: "MATH-1030 Mathematics for SIGINT", date: "Sept. 2024" },
+  { provider: "National Security Agency (NSA)", title: "SIGE-3813 Electronic Attack", date: "Feb. 2026" },
+  { provider: "National Security Agency (NSA)", title: "SIGE-3812 Scheduled Waveforms & Missile Guidance", date: "Feb. 2026" },
+  { provider: "National Security Agency (NSA)", title: "SIGE-3811 Doppler Radar & Corridor Analysis", date: "Feb. 2026" },
+  { provider: "National Security Agency (NSA)", title: "SIGE-3810 Intermediate Technical ELINT Analysis", date: "Dec. 2025" },
+  { provider: "National Security Agency (NSA)", title: "SIGE-2810 Introduction to Radar Theory", date: "Oct. 2024" },
+  { provider: "National Security Agency (NSA)", title: "MATH-1030 Mathematics for SIGINT", date: "Sept. 2024" },
   { provider: "Department of the Air Force", title: "Apprentice Electronic Signals Intelligence Analysis Course", date: "May 2024" },
 ] as const;
 

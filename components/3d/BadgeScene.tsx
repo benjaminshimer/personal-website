@@ -21,12 +21,42 @@ function Band({ reducedMotion }: { reducedMotion: boolean }) {
   const dir = useMemo(() => new THREE.Vector3(), []);
   const curve = useMemo(() => new THREE.CatmullRomCurve3([new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()]), []);
   const lineGeometry = useMemo(() => new MeshLineGeometry(), []);
+  const lanyardTexture = useMemo(() => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 1024;
+    canvas.height = 128;
+    const context = canvas.getContext("2d");
+    if (!context) return null;
+
+    context.fillStyle = "#181818";
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.font = "600 38px monospace";
+    context.fillStyle = "rgba(218, 218, 214, 0.48)";
+    context.textBaseline = "middle";
+    context.textAlign = "left";
+    const pattern = "SHIMER • ";
+    const patternWidth = context.measureText(pattern).width;
+    for (let x = 0; x < canvas.width + patternWidth; x += patternWidth) {
+      context.fillText(pattern, x, canvas.height / 2);
+    }
+
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    texture.wrapS = THREE.RepeatWrapping;
+    texture.wrapT = THREE.ClampToEdgeWrapping;
+    texture.minFilter = THREE.LinearMipmapLinearFilter;
+    texture.magFilter = THREE.LinearFilter;
+    texture.generateMipmaps = true;
+    texture.anisotropy = 4;
+    texture.needsUpdate = true;
+    return texture;
+  }, []);
   const lineMaterial = useMemo(() => {
-    const material = new MeshLineMaterial({ resolution: new THREE.Vector2(1, 1), color: "#181818", lineWidth: 1.25, opacity: 0.9 });
+    const material = new MeshLineMaterial({ resolution: new THREE.Vector2(1, 1), color: "#181818", lineWidth: 1.25, opacity: 0.9, map: lanyardTexture ?? undefined, useMap: lanyardTexture ? 1 : 0 });
     material.transparent = true;
     material.depthTest = false;
     return material;
-  }, []);
+  }, [lanyardTexture]);
   const { width, height } = useThree((state) => state.size);
   const gl = useThree((state) => state.gl);
   const [dragged, drag] = useState<DragState>(false);
