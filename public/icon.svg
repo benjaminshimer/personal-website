@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">Benjamin Shimer monogram</title>
+  <desc id="desc">Minimal BHS monogram favicon.</desc>
+  <rect width="64" height="64" rx="14" fill="#07111f"/>
+  <rect x="4" y="4" width="56" height="56" rx="10" fill="none" stroke="#e8eef9" stroke-opacity="0.18"/>
+  <text x="32" y="40" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" letter-spacing="1" fill="#edf5ff">BHS</text>
+</svg>
