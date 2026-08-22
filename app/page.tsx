@@ -4,10 +4,20 @@ import StatusReadout from "@/components/StatusReadout";
 import AnimatedBackground from "@/components/AnimatedBackground";
 import { LinkedInIcon, MailIcon } from "@/components/icons";
 
+const INTERESTS = [
+  "Radar Signal Processing",
+  "RF Engineering",
+  "Electronic Warfare",
+  "Remote Sensing",
+  "Space Surveillance",
+  "Missile Defense",
+  "Intelligence Analysis",
+  "Decision Science",
+];
+
 export default function HomePage() {
   return (
     <>
-      {/* Hero */}
       <section className="relative isolate overflow-hidden px-6 pb-20 pt-20 sm:pb-28 sm:pt-28">
         <AnimatedBackground />
 
@@ -44,13 +54,9 @@ export default function HomePage() {
             Translating complex problems into decisions that matter.
           </p>
 
-          <div className="animate-fade-up mt-6" style={{ animationDelay: "240ms" }}>
-            <StatusReadout label="Active TS/SCI Clearance with CI Polygraph" tone="active" className="justify-center" />
-          </div>
-
           <div
             className="animate-fade-up mt-10 flex flex-col items-center gap-3 sm:flex-row"
-            style={{ animationDelay: "300ms" }}
+            style={{ animationDelay: "240ms" }}
           >
             <Button href="/contact" variant="secondary" icon={<MailIcon className="h-4 w-4" />}>
               Contact Me
@@ -63,6 +69,25 @@ export default function HomePage() {
             >
               LinkedIn
             </Button>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-4xl px-6 pb-20 sm:pb-28" aria-labelledby="interests-heading">
+        <div className="rounded-2xl border border-white/[0.07] bg-navy-900/60 p-6 sm:p-8">
+          <StatusReadout label="Technical Interests" className="justify-center" />
+          <h2 id="interests-heading" className="sr-only">
+            Technical Interests
+          </h2>
+          <div className="mt-6 flex flex-wrap justify-center gap-2">
+            {INTERESTS.map((interest) => (
+              <span
+                key={interest}
+                className="rounded-full border border-white/[0.08] bg-navy-800/80 px-3 py-1.5 text-sm text-fog-300"
+              >
+                {interest}
+              </span>
+            ))}
           </div>
         </div>
       </section>

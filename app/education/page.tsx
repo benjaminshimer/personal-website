@@ -17,19 +17,47 @@ const SCHOOLS = [
   },
   {
     institution: "Community College of the Air Force",
-    program: "Intelligence Studies & Technology",
-    timeframe: "",
+    program: "Intelligence Studies & Technology (coursework pursued; not completed)",
+    timeframe: "2023 – 2025",
   },
 ];
 
 const CERTIFICATIONS = [
-  "SIGE-3813",
-  "SIGE-3812",
-  "SIGE-3811",
-  "SIGE-3810",
-  "SIGE-2810",
-  "MATH-1030",
-  "Apprentice Electronic Signals Intelligence Analysis Course",
+  {
+    name: "SIGE-3813 — Electronic Attack",
+    issuingOrganization: "National Cryptologic University (NSA/CSS)",
+    date: "February 2026",
+  },
+  {
+    name: "SIGE-3812 — Scheduled Waveforms & Missile Guidance",
+    issuingOrganization: "National Cryptologic University (NSA/CSS)",
+    date: "February 2026",
+  },
+  {
+    name: "SIGE-3811 — Doppler Radar & Corridor Analysis",
+    issuingOrganization: "National Cryptologic University (NSA/CSS)",
+    date: "February 2026",
+  },
+  {
+    name: "SIGE-3801 — Intermediate Technical ELINT Analysis",
+    issuingOrganization: "National Cryptologic University (NSA/CSS)",
+    date: "December 2025",
+  },
+  {
+    name: "SIGE-2810 — Introduction to Radar Theory",
+    issuingOrganization: "National Cryptologic University (NSA/CSS)",
+    date: "October 2024",
+  },
+  {
+    name: "MATH-1030 — Mathematics for SIGINT",
+    issuingOrganization: "National Cryptologic University (NSA/CSS)",
+    date: "September 2024",
+  },
+  {
+    name: "Apprentice Electronic Signals Intelligence Analysis Course",
+    issuingOrganization: "Department of the Air Force",
+    date: "May 2024",
+  },
 ];
 
 export default function EducationPage() {
@@ -38,7 +66,7 @@ export default function EducationPage() {
       <PageHeader
         eyebrow="Academic Background"
         title="Education"
-        description="Formal education and technical certifications underpinning Benjamin's intelligence and engineering work."
+        description="Formal education and technical certifications providing the foundation for my intelligence and engineering work."
       />
 
       <section className="mx-auto max-w-3xl px-6 pb-16 pt-8">
@@ -67,14 +95,22 @@ export default function EducationPage() {
         <h2 id="certifications-heading" className="sr-only">
           Certifications
         </h2>
-        <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+        <ul className="mt-6 grid gap-3">
           {CERTIFICATIONS.map((cert) => (
             <li
-              key={cert}
-              className="flex items-center gap-3 rounded-lg border border-white/[0.07] bg-navy-900/50 px-4 py-3.5 text-sm text-fog-200"
+              key={cert.name}
+              className="rounded-lg border border-white/[0.07] bg-navy-900/50 p-4 text-sm text-fog-200"
             >
-              <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400" />
-              {cert}
+              <div className="flex items-start gap-3">
+                <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400" />
+                <div className="min-w-0">
+                  <p className="font-medium text-fog-100">{cert.name}</p>
+                  <p className="mt-1 text-fog-400">{cert.issuingOrganization}</p>
+                  <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.18em] text-signal-400">
+                    {cert.date}
+                  </p>
+                </div>
+              </div>
             </li>
           ))}
         </ul>

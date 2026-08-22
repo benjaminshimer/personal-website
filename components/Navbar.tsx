@@ -11,16 +11,14 @@ const NAV_LINKS = [
   { href: "/skills", label: "Skills" },
   { href: "/education", label: "Education" },
   { href: "/projects", label: "Projects" },
+  { href: "/writing", label: "Writing" },
+  { href: "/reading", label: "Reading" },
   { href: "/contact", label: "Contact" },
 ];
 
 export default function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -94,6 +92,7 @@ export default function Navbar() {
               <li key={link.href}>
                 <Link
                   href={link.href}
+                  onClick={() => setOpen(false)}
                   className={`block border-b border-white/[0.05] py-3.5 text-base font-medium ${
                     pathname === link.href ? "text-fog-100" : "text-fog-400"
                   }`}
