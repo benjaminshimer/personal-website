@@ -9,12 +9,15 @@ const rateLimitMap = new Map<string, number>();
 const FROM_NAME = "Benjamin Shimer Website";
 const FROM_ADDRESS = "contact@benjaminshimer.com";
 const FROM_EMAIL = `${FROM_NAME} <${FROM_ADDRESS}>`;
+const careerKeywords = /\b(role|roles|opportunity|opportunities|position|positions|job|jobs|hiring|recruiter|recruiters|recruiting|career|opening|openings|employment)\b/i;
+const contactReasons = ["Professional opportunity", "Networking", "Project question", "General message", "Other"] as const;
 
 const contactSchema = z.object({
   name: z.string().trim().min(2, "Please enter your name.").max(100),
   email: z.string().trim().email("Please enter a valid email address."),
   subject: z.string().trim().min(2, "Please enter a subject.").max(150),
   message: z.string().trim().min(10, "Please add a few more details.").max(2000),
+  reason: z.enum(contactReasons).optional(),
   website: z.string().trim().optional().default(""),
 });
 
@@ -33,6 +36,7 @@ export async function submitContact(
     email: String(formData.get("email") ?? ""),
     subject: String(formData.get("subject") ?? ""),
     message: String(formData.get("message") ?? ""),
+    reason: String(formData.get("reason") ?? "") || undefined,
     website: String(formData.get("website") ?? ""),
   };
 
@@ -84,14 +88,16 @@ export async function submitContact(
   }
 
   const resend = new Resend(apiKey);
+  const isCareerMessage = parsed.data.reason === "Professional opportunity" || careerKeywords.test(`${parsed.data.subject} ${parsed.data.message}`);
+  const subjectPrefix = isCareerMessage ? "[PORTFOLIO-CAREER]" : "[PORTFOLIO-MESSAGE]";
 
   try {
     await resend.emails.send({
       from: FROM_EMAIL,
       to: destinationEmail,
       replyTo: parsed.data.email,
-      subject: `Website inquiry: ${parsed.data.subject}`,
-      text: `Name: ${parsed.data.name}\nEmail: ${parsed.data.email}\n\nMessage:\n${parsed.data.message}`,
+      subject: `${subjectPrefix} Message from ${parsed.data.name}`,
+      text: `Name: ${parsed.data.name}\nEmail: ${parsed.data.email}\nReason for contact: ${parsed.data.reason ?? "Not specified"}\nSubmitted subject: ${parsed.data.subject}\n\nMessage:\n${parsed.data.message}`,
     });
 
     return {

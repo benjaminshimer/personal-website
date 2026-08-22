@@ -10,25 +10,33 @@ export const site = {
 } as const;
 
 export const hero = {
-  status: "✦ AVAILABLE FOR WORK",
-  titlePrimary: "Intelligence",
-  titleSecondary: "Analyst",
+  status: "OPEN TO OPPORTUNITIES",
+  titlePrimary: "Benjamin H.",
+  titleSecondary: "Shimer",
   description:
     "Technical intelligence professional working across OPIR, ELINT, radar analysis, scientific & technical intelligence, and engineering-focused problem solving.",
   phrases: [
     "OPIR Intelligence",
     "Electronic Signals Intelligence",
-    "Radar & RF Analysis",
     "Scientific & Technical Intelligence",
     "Missile & Space Intelligence",
-    "Electrical Engineering Technology",
+    "Electrical Engineer",
+    "Technical Intelligence Analyst",
+    "SIGINT Analyst",
+    "Radar Intelligence Analyst",
+    "RF Systems Analyst",
+    "Sensor Systems Analyst",
+    "Space Intelligence Analyst",
+    "Engineering Analyst",
+    "Technical Research Analyst",
+    "Electronic Warfare Operator",
   ],
   tags: ["OPIR", "ELINT", "SIGINT", "RADAR ANALYSIS", "S&T INTELLIGENCE"],
 } as const;
 
 export const about = {
   paragraph:
-    "I’m an Air Force vet turned engineer with a background in intelligence. In my current role, I focus on technical missile analysis and characterization. In my down time, I am very interested in studying foreign languages and cultures. When I’m not diving into math and science, I balance things out by getting outdoors on my bike or playing guitar.",
+    "I'm a U.S. Air Force Veteran with years of experience working within the Intelligence Community. I am currently pursuing my Bachelor's in Electrical Engineering while supporting space-based missile analysis efforts at the National Air and Space Intelligence Center. Outside of work, when I’m not diving into math and science, I balance things out by getting outdoors on my bike, playing guitar, or studying a foreign language.",
   quote: "Translating complex problems into decisions that matter.",
 } as const;
 
@@ -98,6 +106,7 @@ export const skillGroups = [
 export const projects = [
   { title: "Radar Equation Calculator", slug: "/projects/radar-equation-calculator", eyebrow: "RADAR ANALYSIS", description: "Interactive exploration of the monostatic radar equation with parameter controls, received-power calculations, wavelength output, and range visualization.", tags: ["RADAR", "RF", "ENGINEERING"] },
   { title: "RF Signal Visualizer", slug: "/projects/rf-signal-visualizer", eyebrow: "SIGNAL ANALYSIS", description: "Synthetic RF pulse-train visualization for exploring carrier frequency, pulse width, PRF, PRI, and duty cycle relationships.", tags: ["RF", "SIGNALS", "DSP"] },
+  { title: "Analysis of Competing Hypotheses (ACH) Workbench", slug: "/projects/ach-workbench", eyebrow: "INTELLIGENCE ANALYSIS", description: "Structured evidence evaluation framework for comparing competing hypotheses, assessing analytical confidence, and managing assumptions and information gaps.", tags: ["INTELLIGENCE ANALYSIS", "DECISION SUPPORT", "DATA"] },
 ] as const;
 
 export const languages = [

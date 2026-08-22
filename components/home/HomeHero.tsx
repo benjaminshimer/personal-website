@@ -10,7 +10,7 @@ export default function HomeHero() {
       <BadgeMount />
       <BootStatus />
       <div className="relative z-10 w-full md:max-w-[600px]">
-        <div className="mb-5"><span className="font-mono text-[12px] uppercase tracking-[0.2em] text-white/36">{hero.status}</span></div>
+        <div className="mb-5"><span className="font-mono text-[12px] uppercase tracking-[0.2em] text-[#8f4038] [text-shadow:0_0_8px_rgba(143,64,56,0.22)]"><span className="status-dot mr-2" aria-hidden="true">•</span>{hero.status}</span></div>
         <h1 className="m-0 text-[clamp(32px,6vw,62px)] font-extrabold leading-[1.05] tracking-[-0.03em] text-white/[0.96]">{hero.titlePrimary}</h1>
         <h1 className="mb-6 mt-0 text-[clamp(32px,6vw,62px)] font-extrabold leading-[1.05] tracking-[-0.03em] text-white/55">{hero.titleSecondary}</h1>
         <div className="mb-3 min-h-[24px]"><Typewriter phrases={hero.phrases} /></div>

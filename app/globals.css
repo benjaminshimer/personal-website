@@ -25,6 +25,13 @@ a { color: inherit; }
 .reveal.is-visible { opacity: 1; transform: translate3d(0, 0, 0); }
 .typewriter-cursor { display: inline-block; margin-left: 0.25rem; animation: cursor-blink 600ms steps(1, end) infinite; }
 @keyframes cursor-blink { 0%, 45% { opacity: 1; } 46%, 100% { opacity: 0; } }
+.status-dot { display: inline-block; animation: status-dot-blink 1.4s steps(1, end) infinite; }
+@keyframes status-dot-blink { 0%, 48% { opacity: 1; } 49%, 100% { opacity: 0.2; } }
+.signal-carrier { animation: signal-wave 2.4s linear infinite; }
+@keyframes signal-wave { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -0.06; } }
+.signal-carrier { stroke-linecap: round; }
+.ground-signal, .ground-signal-glow { animation: ground-signal-flow 1.8s linear infinite; }
+@keyframes ground-signal-flow { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -38; } }
 .scroll-arrow { animation: scroll-bob 2s ease-in-out infinite; }
 @keyframes scroll-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
 .instrument-grid { background-image: linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px); background-size: 22px 22px; }
@@ -58,4 +65,7 @@ a { color: inherit; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   .reveal { opacity: 1; transform: none; }
+  .signal-carrier { animation: none; }
+  .ground-signal { animation: none; }
+  .ground-signal animate { display: none; }
 }

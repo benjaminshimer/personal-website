@@ -61,6 +61,22 @@ export default function ContactForm() {
         </label>
 
         <label className="block text-sm text-white/55">
+          <span className="mb-2 block font-mono text-[11px] uppercase tracking-[0.18em] text-white/60">Reason for Contact</span>
+          <select
+            name="reason"
+            defaultValue=""
+            className="w-full rounded-2xl border border-white/15 bg-black/20 px-3.5 py-4 text-white outline-none transition focus:border-white focus:ring-1 focus:ring-white/30"
+          >
+            <option value="" disabled>Select a reason</option>
+            <option value="Professional opportunity">Professional opportunity</option>
+            <option value="Networking">Networking</option>
+            <option value="Project question">Project question</option>
+            <option value="General message">General message</option>
+            <option value="Other">Other</option>
+          </select>
+        </label>
+
+        <label className="block text-sm text-white/55">
           <span className="mb-2 block font-mono text-[11px] uppercase tracking-[0.18em] text-white/60">Message</span>
           <textarea
             name="message"

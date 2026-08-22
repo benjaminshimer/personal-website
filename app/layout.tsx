@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { DM_Mono, Syne } from "next/font/google";
+import BootStatus from "@/components/site/BootStatus";
+import CommandPalette from "@/components/site/CommandPalette";
 import "./globals.css";
 import { site } from "@/lib/site-content";
 
@@ -18,5 +20,5 @@ export const metadata: Metadata = {
 const personJsonLd = { "@context": "https://schema.org", "@type": "Person", name: site.name, url: site.canonicalUrl, jobTitle: "Technical Intelligence Analyst", sameAs: [site.linkedin] };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body className={`${syne.variable} ${dmMono.variable}`}><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />{children}</body></html>;
+  return <html lang="en"><body className={`${syne.variable} ${dmMono.variable}`}><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} /><BootStatus /><CommandPalette />{children}</body></html>;
 }
