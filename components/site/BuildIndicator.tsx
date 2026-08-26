@@ -9,6 +9,8 @@ export default function BuildIndicator() {
         SYSTEM ONLINE
       </span>
       <span className="text-white/[0.18]">•</span>
+      <span>SIGNAL // NOMINAL</span>
+      <span className="text-white/[0.18]">•</span>
       <span>BUILD // {buildVersion}</span>
       <span className="text-white/[0.18]">•</span>
       <span>UPDATED // {buildDate}</span>

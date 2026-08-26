@@ -14,24 +14,25 @@ export const hero = {
   titlePrimary: "Benjamin H.",
   titleSecondary: "Shimer",
   description:
-    "Technical intelligence professional working across OPIR, ELINT, radar analysis, scientific & technical intelligence, and engineering-focused problem solving.",
+    "Technical analyst and electrical engineering student working at the intersection of radar, RF systems, signal analysis, space systems, and scientific & technical intelligence.",
   phrases: [
-    "OPIR Intelligence",
+    "Radar & RF Analysis",
+    "Signal Analysis",
+    "Radar Theory",
+    "Signals & Systems",
+    "Digital Signal Processing",
+    "RF Systems",
+    "Sensor Systems",
     "Electronic Signals Intelligence",
+    "Technical Intelligence Analysis",
+    "Missile & Space Systems",
+    "Electrical Engineering Technology",
     "Scientific & Technical Intelligence",
-    "Missile & Space Intelligence",
-    "Electrical Engineer",
-    "Technical Intelligence Analyst",
-    "SIGINT Analyst",
-    "Radar Intelligence Analyst",
-    "RF Systems Analyst",
-    "Sensor Systems Analyst",
-    "Space Intelligence Analyst",
-    "Engineering Analyst",
-    "Technical Research Analyst",
-    "Electronic Warfare Operator",
+    "OPIR Intelligence",
+    "Engineering Analysis",
+    "Technical Characterization",
   ],
-  tags: ["OPIR", "ELINT", "SIGINT", "RADAR ANALYSIS", "S&T INTELLIGENCE"],
+  tags: ["RADAR", "RF SYSTEMS", "SIGNAL ANALYSIS", "DSP", "ELECTRICAL ENGINEERING"],
 } as const;
 
 export const about = {
@@ -100,13 +101,13 @@ export const skillGroups = [
   { label: "INTELLIGENCE DISCIPLINES", skills: ["Scientific & Technical Intelligence", "Electronic Warfare", "ELINT", "SIGINT", "OPIR", "Multi-INT", "ISR", "Missile Intelligence", "Space Intelligence", "Strategic Intelligence", "Threat Assessment"] },
   { label: "RADAR & SIGNAL ANALYSIS", skills: ["Radar Signal Analysis", "Radar Theory", "Signal Parameter Extraction", "Specific Emitter Identification", "Digital Signal Processing", "Electronic Order of Battle", "Emitter Identification", "Emitter Exploitation", "Missile Launch Detection", "Missile Launch Characterization"] },
   { label: "ANALYSIS & REPORTING", skills: ["Technical Intelligence Reporting", "Structured Analytic Techniques", "Classified Research", "Knowledge Management"] },
-  { label: "TECHNICAL TOOLS", skills: ["EWIRDB", "WRANGLER", "CED", "MIST", "MARTES", "Willow", "Flexible Flyer", "Microsoft Office"] },
+  { label: "TECHNICAL TOOLS", skills: ["MATLAB", "Microsoft Excel", "TypeScript", "JavaScript", "EWIRDB", "CED", "Willow", "MIST"] },
 ] as const;
 
 export const projects = [
-  { title: "Radar Equation Calculator", slug: "/projects/radar-equation-calculator", eyebrow: "RADAR ANALYSIS", description: "Interactive exploration of the monostatic radar equation with parameter controls, received-power calculations, wavelength output, and range visualization.", tags: ["RADAR", "RF", "ENGINEERING"] },
-  { title: "RF Signal Visualizer", slug: "/projects/rf-signal-visualizer", eyebrow: "SIGNAL ANALYSIS", description: "Synthetic RF pulse-train visualization for exploring carrier frequency, pulse width, PRF, PRI, and duty cycle relationships.", tags: ["RF", "SIGNALS", "DSP"] },
-  { title: "Analysis of Competing Hypotheses (ACH) Workbench", slug: "/projects/ach-workbench", eyebrow: "INTELLIGENCE ANALYSIS", description: "Structured evidence evaluation framework for comparing competing hypotheses, assessing analytical confidence, and managing assumptions and information gaps.", tags: ["INTELLIGENCE ANALYSIS", "DECISION SUPPORT", "DATA"] },
+  { title: "Radar Equation Calculator", slug: "/projects/radar-equation-calculator", eyebrow: "ENGINEERING MODELING", description: "Interactive exploration of the monostatic radar equation with parameter controls, received-power calculations, wavelength output, and range visualization.", tags: ["RADAR THEORY", "MATHEMATICAL ANALYSIS", "ENGINEERING"] },
+  { title: "RF Signal Visualizer", slug: "/projects/rf-signal-visualizer", eyebrow: "SIGNAL ANALYSIS", description: "Synthetic RF pulse-train visualization for exploring carrier frequency, pulse width, PRF, PRI, and duty cycle relationships.", tags: ["RF SYSTEMS", "DATA VISUALIZATION", "DSP"] },
+  { title: "Analysis of Competing Hypotheses (ACH) Workbench", slug: "/projects/ach-workbench", eyebrow: "STRUCTURED ANALYSIS", description: "Structured evidence evaluation framework for comparing competing hypotheses, assessing analytical confidence, and managing assumptions and information gaps.", tags: ["EVIDENCE EVALUATION", "DECISION SUPPORT", "ANALYTICS"] },
 ] as const;
 
 export const languages = [

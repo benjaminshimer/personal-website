@@ -15,6 +15,7 @@ const portfolioLinks = [
   { label: "Experience", href: "/experience" },
   { label: "Projects", href: "/projects" },
   { label: "Skills", href: "/skills" },
+  { label: "Education", href: "/education" },
 ] as const;
 
 const mobileMenuItems = [
@@ -23,8 +24,8 @@ const mobileMenuItems = [
     { label: "Experience", href: "/experience" },
     { label: "Projects", href: "/projects" },
     { label: "Skills", href: "/skills" },
+    { label: "Education", href: "/education" },
   ]},
-  { label: "Education", href: "/education" },
   { label: "Contact", href: "/contact" },
 ] as const;
 
